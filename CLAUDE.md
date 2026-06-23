@@ -74,3 +74,11 @@ npm run build   # production build
 ```
 
 For Java: `mvn test` / `./gradlew test`. Always start the app before committing — tests passing ≠ app working.
+
+## Maven Dependency Security Hook
+
+A `PostToolUse` hook fires automatically on every `pom.xml` edit. It extracts any
+newly added `<dependency>` coordinates and injects a security research mandate —
+Claude must check OSV/NVD/CVE records and confirm the dependency is safe before continuing.
+
+Hook script: `.claude/hooks/check-maven-dependency-security.ps1`
